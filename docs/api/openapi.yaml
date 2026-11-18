@@ -1,0 +1,3018 @@
+openapi: 3.0.3
+info:
+  title: 'Sistem Partisipasi API Doc'
+  description: 'Documentation of Sistem Partisipasi Project'
+  version: 1.0.0
+servers:
+  -
+    url: 'https://api.sistem-partisipasi.jovasoftware.id'
+paths:
+  /api/analytics/task-progress:
+    get:
+      summary: 'Get task progress'
+      operationId: getTaskProgress
+      description: 'This endpoint retrieve average persentage of task completed.'
+      parameters:
+        -
+          in: query
+          name: start_date
+          description: 'should be paired with end_date param to filter task by date range. nb: default will be starting date of this month.'
+          example: '2024-07-09'
+          required: false
+          schema:
+            type: string
+            description: 'should be paired with end_date param to filter task by date range. nb: default will be starting date of this month.'
+            example: '2024-07-09'
+            nullable: false
+        -
+          in: query
+          name: end_date
+          description: 'should be paired with start_date param to filter task by date range. nb: default will be ending date of this month.'
+          example: '2024-07-10'
+          required: false
+          schema:
+            type: string
+            description: 'should be paired with start_date param to filter task by date range. nb: default will be ending date of this month.'
+            example: '2024-07-10'
+            nullable: false
+      responses:
+        400:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: Unauthenticated.
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Analytics
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                start_date:
+                  type: string
+                  description: 'Must be a valid date. This field is required when <code>end_date</code> is present. Must be a date before or equal to <code>end_date</code>.'
+                  example: '2011-02-01'
+                  nullable: true
+                end_date:
+                  type: string
+                  description: 'Must be a valid date. This field is required when <code>start_date</code> is present. Must be a date after or equal to <code>start_date</code>.'
+                  example: '2110-02-08'
+                  nullable: true
+      security: []
+  /api/analytics/contributor:
+    get:
+      summary: 'Get contributor'
+      operationId: getContributor
+      description: 'This endpoint retrieve members with the highest or lowest points gained.'
+      parameters:
+        -
+          in: query
+          name: contributor_type
+          description: 'used to determine whether to retrieve the highest or lowest points (0 = less active, 1 = top contributor, default = less active).'
+          example: 0
+          required: false
+          schema:
+            type: integer
+            description: 'used to determine whether to retrieve the highest or lowest points (0 = less active, 1 = top contributor, default = less active).'
+            example: 0
+            nullable: false
+        -
+          in: query
+          name: start_date
+          description: 'should be paired with end_date param to filter member by date range. nb: default will be starting date of this month.'
+          example: '2024-07-09'
+          required: false
+          schema:
+            type: string
+            description: 'should be paired with end_date param to filter member by date range. nb: default will be starting date of this month.'
+            example: '2024-07-09'
+            nullable: false
+        -
+          in: query
+          name: end_date
+          description: 'should be paired with start_date param to filter member by date range. nb: default will be ending date of this month.'
+          example: '2024-07-10'
+          required: false
+          schema:
+            type: string
+            description: 'should be paired with start_date param to filter member by date range. nb: default will be ending date of this month.'
+            example: '2024-07-10'
+            nullable: false
+        -
+          in: query
+          name: location_id
+          description: 'can be used to filter member by locations.'
+          example:
+            - 1
+            - 2
+            - 3
+          required: false
+          schema:
+            type: array
+            description: 'can be used to filter member by locations.'
+            example:
+              - 1
+              - 2
+              - 3
+            items:
+              type: integer
+        -
+          in: query
+          name: limit
+          description: 'number of items per page.'
+          example: 10
+          required: false
+          schema:
+            type: integer
+            description: 'number of items per page.'
+            example: 10
+            nullable: false
+        -
+          in: query
+          name: page
+          description: 'page number.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'page number.'
+            example: 1
+            nullable: false
+      responses:
+        400:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: Unauthenticated.
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Analytics
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                start_date:
+                  type: string
+                  description: 'Must be a valid date. This field is required when <code>end_date</code> is present. Must be a date before or equal to <code>end_date</code>.'
+                  example: '2018-04-29'
+                  nullable: true
+                end_date:
+                  type: string
+                  description: 'Must be a valid date. This field is required when <code>start_date</code> is present. Must be a date after or equal to <code>start_date</code>.'
+                  example: '2080-06-16'
+                  nullable: true
+      security: []
+  /api/analytics/contributor/export:
+    get:
+      summary: 'Export Contributor Excel'
+      operationId: exportContributorExcel
+      description: 'This endpoint export members with the highest or lowest points gained to excel format.'
+      parameters:
+        -
+          in: query
+          name: contributor_type
+          description: 'used to determine whether to retrieve the highest or lowest points (0 = less active, 1 = top contributor, default = less active).'
+          example: 0
+          required: false
+          schema:
+            type: integer
+            description: 'used to determine whether to retrieve the highest or lowest points (0 = less active, 1 = top contributor, default = less active).'
+            example: 0
+            nullable: false
+        -
+          in: query
+          name: start_date
+          description: 'should be paired with end_date param to filter member by date range. nb: default will be starting date of this month.'
+          example: '2024-07-09'
+          required: false
+          schema:
+            type: string
+            description: 'should be paired with end_date param to filter member by date range. nb: default will be starting date of this month.'
+            example: '2024-07-09'
+            nullable: false
+        -
+          in: query
+          name: end_date
+          description: 'should be paired with start_date param to filter member by date range. nb: default will be ending date of this month.'
+          example: '2024-07-10'
+          required: false
+          schema:
+            type: string
+            description: 'should be paired with start_date param to filter member by date range. nb: default will be ending date of this month.'
+            example: '2024-07-10'
+            nullable: false
+        -
+          in: query
+          name: location_id
+          description: 'can be used to filter member by locations.'
+          example:
+            - 1
+            - 2
+            - 3
+          required: false
+          schema:
+            type: array
+            description: 'can be used to filter member by locations.'
+            example:
+              - 1
+              - 2
+              - 3
+            items:
+              type: integer
+      responses:
+        400:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: Unauthenticated.
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Analytics
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                start_date:
+                  type: string
+                  description: 'Must be a valid date. This field is required when <code>end_date</code> is present. Must be a date before or equal to <code>end_date</code>.'
+                  example: '2014-02-26'
+                  nullable: true
+                end_date:
+                  type: string
+                  description: 'Must be a valid date. This field is required when <code>start_date</code> is present. Must be a date after or equal to <code>start_date</code>.'
+                  example: '2051-07-11'
+                  nullable: true
+      security: []
+  /api/analytics/contributor/download:
+    get:
+      summary: 'Export Contributor Pdf'
+      operationId: exportContributorPdf
+      description: 'This endpoint export members with the highest or lowest points gained to pdf format.'
+      parameters:
+        -
+          in: query
+          name: contributor_type
+          description: 'used to determine whether to retrieve the highest or lowest points (0 = less active, 1 = top contributor, default = less active).'
+          example: 0
+          required: false
+          schema:
+            type: integer
+            description: 'used to determine whether to retrieve the highest or lowest points (0 = less active, 1 = top contributor, default = less active).'
+            example: 0
+            nullable: false
+        -
+          in: query
+          name: start_date
+          description: 'should be paired with end_date param to filter member by date range. nb: default will be starting date of this month.'
+          example: '2024-07-09'
+          required: false
+          schema:
+            type: string
+            description: 'should be paired with end_date param to filter member by date range. nb: default will be starting date of this month.'
+            example: '2024-07-09'
+            nullable: false
+        -
+          in: query
+          name: end_date
+          description: 'should be paired with start_date param to filter member by date range. nb: default will be ending date of this month.'
+          example: '2024-07-10'
+          required: false
+          schema:
+            type: string
+            description: 'should be paired with start_date param to filter member by date range. nb: default will be ending date of this month.'
+            example: '2024-07-10'
+            nullable: false
+        -
+          in: query
+          name: location_id
+          description: 'can be used to filter member by locations.'
+          example:
+            - 1
+            - 2
+            - 3
+          required: false
+          schema:
+            type: array
+            description: 'can be used to filter member by locations.'
+            example:
+              - 1
+              - 2
+              - 3
+            items:
+              type: integer
+      responses:
+        400:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: Unauthenticated.
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Analytics
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                start_date:
+                  type: string
+                  description: 'Must be a valid date. This field is required when <code>end_date</code> is present. Must be a date before or equal to <code>end_date</code>.'
+                  example: '2002-07-30'
+                  nullable: true
+                end_date:
+                  type: string
+                  description: 'Must be a valid date. This field is required when <code>start_date</code> is present. Must be a date after or equal to <code>start_date</code>.'
+                  example: '2092-01-05'
+                  nullable: true
+      security: []
+  /api/announcement:
+    get:
+      summary: 'Get announcements'
+      operationId: getAnnouncements
+      description: 'This endpoint retrieve all announcements.'
+      parameters:
+        -
+          in: query
+          name: limit
+          description: 'number of items per page.'
+          example: 10
+          required: false
+          schema:
+            type: integer
+            description: 'number of items per page.'
+            example: 10
+            nullable: false
+        -
+          in: query
+          name: page
+          description: 'page number.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'page number.'
+            example: 1
+            nullable: false
+        -
+          in: query
+          name: search
+          description: 'can be used to search announcement by title.'
+          example: testing
+          required: false
+          schema:
+            type: string
+            description: 'can be used to search announcement by title.'
+            example: testing
+            nullable: false
+        -
+          in: query
+          name: status
+          description: 'can be used to filter announcement by status (Super Admin and Editor only). (0 = inactive, 1 = active).'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'can be used to filter announcement by status (Super Admin and Editor only). (0 = inactive, 1 = active).'
+            example: 1
+            nullable: false
+        -
+          in: query
+          name: start_date
+          description: 'should be paired with end_date param to filter announcement by date range (Super Admin and Editor only).'
+          example: '2024-07-09'
+          required: false
+          schema:
+            type: string
+            description: 'should be paired with end_date param to filter announcement by date range (Super Admin and Editor only).'
+            example: '2024-07-09'
+            nullable: false
+        -
+          in: query
+          name: end_date
+          description: 'should be paired with start_date param to filter announcement by date range (Super Admin and Editor only).'
+          example: '2024-07-10'
+          required: false
+          schema:
+            type: string
+            description: 'should be paired with start_date param to filter announcement by date range (Super Admin and Editor only).'
+            example: '2024-07-10'
+            nullable: false
+      responses:
+        400:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: Unauthenticated.
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Announcement
+    post:
+      summary: 'Create announcement'
+      operationId: createAnnouncement
+      description: 'This endpoint lets superadmin and editor create an announcement.'
+      parameters: []
+      responses: {  }
+      tags:
+        - Announcement
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                  description: 'The title of the announcement.'
+                  example: 'Testing Announcement'
+                  nullable: false
+                content:
+                  type: string
+                  description: 'The content of the announcement.'
+                  example: 'This is a test announcement.'
+                  nullable: false
+                is_global:
+                  type: boolean
+                  description: "true = visible to all users,\nfalse = visible only to specific locations or members."
+                  example: false
+                  nullable: false
+                status:
+                  type: integer
+                  description: "0 = inactive,\n1 = active."
+                  example: 1
+                  nullable: false
+                start_date:
+                  type: string
+                  description: 'should be paired with end_date param.'
+                  example: '2024-12-04 14:33:00'
+                  nullable: false
+                end_date:
+                  type: string
+                  description: 'should be paired with start_date param.'
+                  example: '2024-12-04 14:33:00'
+                  nullable: false
+                targets:
+                  type: array
+                  description: "required_if:is_global,false\nList of specific targets. Required if is_global is false."
+                  example:
+                    - non
+                  items:
+                    type: string
+              required:
+                - title
+                - content
+                - is_global
+                - status
+                - start_date
+                - end_date
+  '/api/announcement/{id}':
+    put:
+      summary: 'Edit annoucement'
+      operationId: editAnnoucement
+      description: 'This endpoint lets superadmin and editor to edit annoucement.'
+      parameters:
+        -
+          in: query
+          name: _method=PUT
+          description: 'use this when the HTTP client does not support the PUT method directly.'
+          example: _method=PUT
+          required: false
+          schema:
+            type: string
+            description: 'use this when the HTTP client does not support the PUT method directly.'
+            example: _method=PUT
+            nullable: false
+      responses: {  }
+      tags:
+        - Announcement
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                  description: 'The title of the announcement.'
+                  example: 'Testing Announcement'
+                  nullable: false
+                content:
+                  type: string
+                  description: 'The content of the announcement.'
+                  example: 'This is a test announcement.'
+                  nullable: false
+                is_global:
+                  type: boolean
+                  description: "true = visible to all users,\nfalse = visible only to specific locations or members."
+                  example: false
+                  nullable: false
+                status:
+                  type: integer
+                  description: "0 = inactive,\n1 = active."
+                  example: 1
+                  nullable: false
+                start_date:
+                  type: string
+                  description: 'should be paired with end_date param.'
+                  example: '2024-12-04 14:33:00'
+                  nullable: false
+                end_date:
+                  type: string
+                  description: 'should be paired with start_date param.'
+                  example: '2024-12-04 14:33:00'
+                  nullable: false
+                targets:
+                  type: array
+                  description: "required_if:is_global,false\nList of specific targets. Required if is_global is false."
+                  example:
+                    - impedit
+                  items:
+                    type: string
+              required:
+                - title
+                - content
+                - is_global
+                - status
+                - start_date
+                - end_date
+    delete:
+      summary: 'Delete announcement'
+      operationId: deleteAnnouncement
+      description: 'This endpoint lets superadmin and editor to delete announcement.'
+      parameters: []
+      responses: {  }
+      tags:
+        - Announcement
+    get:
+      summary: 'Get announcement'
+      operationId: getAnnouncement
+      description: 'This endpoint retrieve only single announcement.'
+      parameters: []
+      responses:
+        400:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: Unauthenticated.
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Announcement
+    parameters:
+      -
+        in: path
+        name: id
+        description: ''
+        example: 1
+        required: true
+        schema:
+          type: integer
+  /api/login:
+    post:
+      summary: 'Login user'
+      operationId: loginUser
+      description: 'This endpoint allows users, regardless of their role—whether super admin, editor or member—to log in to their account.'
+      parameters: []
+      responses: {  }
+      tags:
+        - Auth
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  description: 'must be a valid email address.'
+                  example: testing@gmail.com
+                  nullable: false
+                password:
+                  type: string
+                  description: ''
+                  example: testing12345
+                  nullable: false
+              required:
+                - email
+                - password
+      security: []
+  /api/reset-password:
+    post:
+      summary: 'Reset Password'
+      operationId: resetPassword
+      description: "This endpoint is used to reset user's password."
+      parameters: []
+      responses: {  }
+      tags:
+        - Auth
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                token:
+                  type: string
+                  description: ''
+                  example: f96ae9238bb4832a17fe245ed2ff7bb36cb3f70f27891adec5bbd98e177eabd3
+                  nullable: false
+                email:
+                  type: string
+                  description: 'must be a valid email address.'
+                  example: testing@gmail.com
+                  nullable: false
+                password:
+                  type: string
+                  description: ''
+                  example: testing12345
+                  nullable: false
+              required:
+                - token
+                - email
+                - password
+      security: []
+  /api/modules:
+    get:
+      summary: 'Get modules'
+      operationId: getModules
+      description: 'This endpoint retrieves all modules according to their role.'
+      parameters: []
+      responses:
+        400:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: Unauthenticated.
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Auth
+  /api/send-reset-password:
+    post:
+      summary: 'Reset password (depricated)'
+      operationId: resetPassworddepricated
+      description: "This endpoint allows super admins and editors to reset their own or their member's password by sending a reset password link to the provided email."
+      parameters: []
+      responses: {  }
+      tags:
+        - Auth
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  description: 'must be a valid email address.'
+                  example: testing@gmail.com
+                  nullable: false
+              required:
+                - email
+  /api/send-reset-password-link:
+    post:
+      summary: 'Send Reset Password Link'
+      operationId: sendResetPasswordLink
+      description: "This endpoint enables super admins and editors to initiate password reset requests by sending a reset link to their own or their member's email."
+      parameters: []
+      responses: {  }
+      tags:
+        - Auth
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  description: 'must be a valid email address.'
+                  example: testing@gmail.com
+                  nullable: false
+              required:
+                - email
+  /api/profile:
+    get:
+      summary: 'Get profile'
+      operationId: getProfile
+      description: 'This endpoint allows users see their own profile.'
+      parameters: []
+      responses:
+        400:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: Unauthenticated.
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Auth
+  /api/profile/point-history:
+    get:
+      summary: 'Get point histories'
+      operationId: getPointHistories
+      description: 'This endpoint allows logged in user member to see their point histories.'
+      parameters:
+        -
+          in: query
+          name: date
+          description: 'can be used to filter point histories based on the date when points were earned or deducted.'
+          example: '2024-07-09'
+          required: false
+          schema:
+            type: string
+            description: 'can be used to filter point histories based on the date when points were earned or deducted.'
+            example: '2024-07-09'
+            nullable: false
+        -
+          in: query
+          name: start_date
+          description: 'should be paired with end_date param to filter task by date range.'
+          example: '2024-07-09'
+          required: false
+          schema:
+            type: string
+            description: 'should be paired with end_date param to filter task by date range.'
+            example: '2024-07-09'
+            nullable: false
+        -
+          in: query
+          name: end_date
+          description: 'should be paired with start_date param to filter task by date range.'
+          example: '2024-07-10'
+          required: false
+          schema:
+            type: string
+            description: 'should be paired with start_date param to filter task by date range.'
+            example: '2024-07-10'
+            nullable: false
+        -
+          in: query
+          name: type
+          description: 'can be used to filter point histories by type (0 = reduction, 1 = addition).'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'can be used to filter point histories by type (0 = reduction, 1 = addition).'
+            example: 1
+            nullable: false
+        -
+          in: query
+          name: user_id
+          description: 'can be used to retrieve point histories for a specific user, this param is required if the logged in user has the super admin or editor role.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'can be used to retrieve point histories for a specific user, this param is required if the logged in user has the super admin or editor role.'
+            example: 1
+            nullable: false
+      responses:
+        400:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: Unauthenticated.
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Auth
+  '/api/authorization/{role_id}':
+    get:
+      summary: 'Get Authorizations'
+      operationId: getAuthorizations
+      description: 'This endpoint allows superadmin to retrieves all authorizations associated with a specific role id.'
+      parameters: []
+      responses:
+        400:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: Unauthenticated.
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Authorization
+    parameters:
+      -
+        in: path
+        name: role_id
+        description: ''
+        example: 1
+        required: true
+        schema:
+          type: integer
+  /api/authorization:
+    post:
+      summary: 'Post Authorizations'
+      operationId: postAuthorizations
+      description: 'This endpoint allows superadmin to edit all authorizations associated with a specific role id.'
+      parameters: []
+      responses: {  }
+      tags:
+        - Authorization
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                role_id:
+                  type: integer
+                  description: ''
+                  example: 1
+                  nullable: false
+                data:
+                  type: array
+                  description: 'an array of modules and their respective authorization settings.'
+                  example:
+                    - aut
+                  items:
+                    type: string
+              required:
+                - role_id
+                - data
+  /api/dashboard/totals:
+    get:
+      summary: 'Get totals'
+      operationId: getTotals
+      description: 'This endpoint retrieves the totals used in the dashboard panel.'
+      parameters: []
+      responses:
+        400:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: Unauthenticated.
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Dashboard
+  /api/location:
+    get:
+      summary: 'Get locations'
+      operationId: getLocations
+      description: 'This endpoint retrieve all locations.'
+      parameters: []
+      responses:
+        400:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: Unauthenticated.
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Location
+  /api/odoo/contributors:
+    get:
+      summary: 'Get contributor'
+      operationId: getContributor
+      description: 'This endpoint retrieve members with the highest or lowest points gained.'
+      parameters:
+        -
+          in: query
+          name: contributor_type
+          description: 'used to determine whether to retrieve the highest or lowest points (0 = less active, 1 = top contributor, default = less active).'
+          example: 0
+          required: false
+          schema:
+            type: integer
+            description: 'used to determine whether to retrieve the highest or lowest points (0 = less active, 1 = top contributor, default = less active).'
+            example: 0
+            nullable: false
+        -
+          in: query
+          name: start_date
+          description: 'should be paired with end_date param to filter member by date range. nb: default will be starting date of this month.'
+          example: '2024-07-09'
+          required: false
+          schema:
+            type: string
+            description: 'should be paired with end_date param to filter member by date range. nb: default will be starting date of this month.'
+            example: '2024-07-09'
+            nullable: false
+        -
+          in: query
+          name: end_date
+          description: 'should be paired with start_date param to filter member by date range. nb: default will be ending date of this month.'
+          example: '2024-07-10'
+          required: false
+          schema:
+            type: string
+            description: 'should be paired with start_date param to filter member by date range. nb: default will be ending date of this month.'
+            example: '2024-07-10'
+            nullable: false
+        -
+          in: query
+          name: location_id
+          description: 'can be used to filter member by locations.'
+          example:
+            - 1
+            - 2
+            - 3
+          required: false
+          schema:
+            type: array
+            description: 'can be used to filter member by locations.'
+            example:
+              - 1
+              - 2
+              - 3
+            items:
+              type: integer
+        -
+          in: query
+          name: limit
+          description: 'number of items per page.'
+          example: 10
+          required: false
+          schema:
+            type: integer
+            description: 'number of items per page.'
+            example: 10
+            nullable: false
+        -
+          in: query
+          name: page
+          description: 'page number.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'page number.'
+            example: 1
+            nullable: false
+      responses:
+        400:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: Unauthenticated.
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Odoo
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                start_date:
+                  type: string
+                  description: 'Must be a valid date. This field is required when <code>end_date</code> is present. Must be a date before or equal to <code>end_date</code>.'
+                  example: '1999-06-24'
+                  nullable: true
+                end_date:
+                  type: string
+                  description: 'Must be a valid date. This field is required when <code>start_date</code> is present. Must be a date after or equal to <code>start_date</code>.'
+                  example: '2109-09-23'
+                  nullable: true
+  /api/odoo/quarter-periods:
+    get:
+      summary: 'Get quarter periods'
+      operationId: getQuarterPeriods
+      description: 'This endpoint retrieves quarter periods and their user snapshots grouped by location.'
+      parameters:
+        -
+          in: query
+          name: year
+          description: 'The year to filter quarter periods. Defaults to current year.'
+          example: 2026
+          required: false
+          schema:
+            type: integer
+            description: 'The year to filter quarter periods. Defaults to current year.'
+            example: 2026
+            nullable: false
+        -
+          in: query
+          name: quarter_number
+          description: 'can be used to filter quarter period by quarter number(s).'
+          example:
+            - 1
+            - 2
+          required: false
+          schema:
+            type: array
+            description: 'can be used to filter quarter period by quarter number(s).'
+            example:
+              - 1
+              - 2
+            items:
+              type: integer
+        -
+          in: query
+          name: location_id
+          description: 'can be used to filter by locations.'
+          example:
+            - 1
+            - 2
+            - 3
+          required: false
+          schema:
+            type: array
+            description: 'can be used to filter by locations.'
+            example:
+              - 1
+              - 2
+              - 3
+            items:
+              type: integer
+        -
+          in: query
+          name: order_by
+          description: 'can be used to order snapshots by rank or total_point (default: rank).'
+          example: total_point
+          required: false
+          schema:
+            type: string
+            description: 'can be used to order snapshots by rank or total_point (default: rank).'
+            example: total_point
+            nullable: false
+        -
+          in: query
+          name: order_direction
+          description: 'can be used to set order direction asc or desc (default: asc).'
+          example: desc
+          required: false
+          schema:
+            type: string
+            description: 'can be used to set order direction asc or desc (default: asc).'
+            example: desc
+            nullable: false
+      responses:
+        400:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: Unauthenticated.
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Odoo
+  /api/quarter-period:
+    get:
+      summary: 'Get quarter periods'
+      operationId: getQuarterPeriods
+      description: 'This endpoint retrieve all quarter periods.'
+      parameters:
+        -
+          in: query
+          name: limit
+          description: 'number of items per page.'
+          example: 10
+          required: false
+          schema:
+            type: integer
+            description: 'number of items per page.'
+            example: 10
+            nullable: false
+        -
+          in: query
+          name: page
+          description: 'page number.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'page number.'
+            example: 1
+            nullable: false
+        -
+          in: query
+          name: search
+          description: 'can be used to search quarter period by name.'
+          example: Q1
+          required: false
+          schema:
+            type: string
+            description: 'can be used to search quarter period by name.'
+            example: Q1
+            nullable: false
+        -
+          in: query
+          name: status
+          description: 'can be used to filter quarter period by status (0 = draft, 1 = calculated, 2 = finalized).'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'can be used to filter quarter period by status (0 = draft, 1 = calculated, 2 = finalized).'
+            example: 1
+            nullable: false
+        -
+          in: query
+          name: year
+          description: 'can be used to filter quarter period by year.'
+          example: 2026
+          required: false
+          schema:
+            type: integer
+            description: 'can be used to filter quarter period by year.'
+            example: 2026
+            nullable: false
+        -
+          in: query
+          name: quarter_number
+          description: 'can be used to filter quarter period by quarter number.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'can be used to filter quarter period by quarter number.'
+            example: 1
+            nullable: false
+        -
+          in: query
+          name: location_id
+          description: 'can be used to filter results by locations.'
+          example:
+            - 1
+            - 2
+            - 3
+          required: false
+          schema:
+            type: array
+            description: 'can be used to filter results by locations.'
+            example:
+              - 1
+              - 2
+              - 3
+            items:
+              type: integer
+      responses:
+        400:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: Unauthenticated.
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - 'Quarter Period'
+    post:
+      summary: 'Create quarter period'
+      operationId: createQuarterPeriod
+      description: 'This endpoint lets superadmin and editor create a quarter period.'
+      parameters: []
+      responses: {  }
+      tags:
+        - 'Quarter Period'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: 'The name of quarter period.'
+                  example: 'Q1 2026'
+                  nullable: false
+                year:
+                  type: integer
+                  description: 'The year of quarter period (2000-2100).'
+                  example: 2026
+                  nullable: false
+                quarter_number:
+                  type: integer
+                  description: 'The quarter number (1-4).'
+                  example: 1
+                  nullable: false
+                location_id:
+                  type: integer
+                  description: 'The location id.'
+                  example: 1
+                  nullable: false
+                start_date:
+                  type: string
+                  description: 'The start date of quarter period (format: Y-m-d H:i:s).'
+                  example: '2026-01-01 00:00:00'
+                  nullable: false
+                end_date:
+                  type: string
+                  description: 'The end date of quarter period (format: Y-m-d H:i:s, must be after start_date).'
+                  example: '2026-03-31 23:59:59'
+                  nullable: false
+                notes:
+                  type: string
+                  description: 'Additional notes for the quarter period.'
+                  example: 'Quarter 1 evaluation period'
+                  nullable: false
+              required:
+                - name
+                - year
+                - quarter_number
+                - location_id
+                - start_date
+                - end_date
+  /api/quarter-period/my-quarters:
+    get:
+      summary: 'Get my quarter periods'
+      operationId: getMyQuarterPeriods
+      description: "This endpoint retrieves all quarter periods for a given year filtered by the authenticated user's location,\nalong with the user's quarter point snapshot."
+      parameters:
+        -
+          in: query
+          name: year
+          description: 'The year to filter quarter periods. Defaults to current year.'
+          example: 2026
+          required: false
+          schema:
+            type: integer
+            description: 'The year to filter quarter periods. Defaults to current year.'
+            example: 2026
+            nullable: false
+      responses:
+        400:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: Unauthenticated.
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - 'Quarter Period'
+  '/api/quarter-period/{id}':
+    put:
+      summary: 'Update quarter period'
+      operationId: updateQuarterPeriod
+      description: 'This endpoint lets superadmin and editor update a quarter period.'
+      parameters: []
+      responses: {  }
+      tags:
+        - 'Quarter Period'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: 'The name of quarter period.'
+                  example: 'Q1 2026'
+                  nullable: false
+                year:
+                  type: integer
+                  description: 'The year of quarter period (2000-2100).'
+                  example: 2026
+                  nullable: false
+                quarter_number:
+                  type: integer
+                  description: 'The quarter number (1-4).'
+                  example: 1
+                  nullable: false
+                location_id:
+                  type: integer
+                  description: 'The location id.'
+                  example: 1
+                  nullable: false
+                start_date:
+                  type: string
+                  description: 'The start date of quarter period (format: Y-m-d H:i:s).'
+                  example: '2026-01-01 00:00:00'
+                  nullable: false
+                end_date:
+                  type: string
+                  description: 'The end date of quarter period (format: Y-m-d H:i:s).'
+                  example: '2026-03-31 23:59:59'
+                  nullable: false
+                notes:
+                  type: string
+                  description: 'Additional notes for the quarter period.'
+                  example: 'Quarter 1 evaluation period'
+                  nullable: false
+    delete:
+      summary: 'Delete quarter period'
+      operationId: deleteQuarterPeriod
+      description: 'This endpoint lets superadmin and editor delete a quarter period.'
+      parameters: []
+      responses: {  }
+      tags:
+        - 'Quarter Period'
+    get:
+      summary: 'Get quarter period'
+      operationId: getQuarterPeriod
+      description: 'This endpoint retrieve only single quarter period.'
+      parameters: []
+      responses:
+        400:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: Unauthenticated.
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - 'Quarter Period'
+    parameters:
+      -
+        in: path
+        name: id
+        description: ''
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/quarter-period/{id}/calculate':
+    post:
+      summary: 'Calculate quarter period'
+      operationId: calculateQuarterPeriod
+      description: 'This endpoint calculates points for all users within the quarter period.'
+      parameters: []
+      responses: {  }
+      tags:
+        - 'Quarter Period'
+    parameters:
+      -
+        in: path
+        name: id
+        description: ''
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/quarter-period/{id}/finalize':
+    post:
+      summary: 'Finalize quarter period'
+      operationId: finalizeQuarterPeriod
+      description: 'This endpoint finalizes the quarter period and locks the results.'
+      parameters: []
+      responses: {  }
+      tags:
+        - 'Quarter Period'
+    parameters:
+      -
+        in: path
+        name: id
+        description: ''
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/quarter-period/{id}/results':
+    get:
+      summary: 'Get quarter period results'
+      operationId: getQuarterPeriodResults
+      description: 'This endpoint retrieve the calculation results for a quarter period.'
+      parameters:
+        -
+          in: query
+          name: location_id
+          description: 'can be used to filter results by locations.'
+          example:
+            - 1
+            - 2
+            - 3
+          required: false
+          schema:
+            type: array
+            description: 'can be used to filter results by locations.'
+            example:
+              - 1
+              - 2
+              - 3
+            items:
+              type: integer
+        -
+          in: query
+          name: order_by
+          description: 'can be used to order results by rank or total_point (default: rank).'
+          example: total_point
+          required: false
+          schema:
+            type: string
+            description: 'can be used to order results by rank or total_point (default: rank).'
+            example: total_point
+            nullable: false
+        -
+          in: query
+          name: order_direction
+          description: 'can be used to set order direction asc or desc (default: asc).'
+          example: desc
+          required: false
+          schema:
+            type: string
+            description: 'can be used to set order direction asc or desc (default: asc).'
+            example: desc
+            nullable: false
+      responses:
+        400:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: Unauthenticated.
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - 'Quarter Period'
+    parameters:
+      -
+        in: path
+        name: id
+        description: ''
+        example: 1
+        required: true
+        schema:
+          type: integer
+  /api/rule:
+    get:
+      summary: 'Get rule'
+      operationId: getRule
+      description: 'This endpoint lets editor and member to view rule.'
+      parameters: []
+      responses:
+        400:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: Unauthenticated.
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Rule
+      security: []
+    post:
+      summary: 'Create or update rule'
+      operationId: createOrUpdateRule
+      description: 'This endpoint lets superadmin to create or update rule.'
+      parameters: []
+      responses: {  }
+      tags:
+        - Rule
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                description:
+                  type: string
+                  description: ''
+                  example: testing
+                  nullable: false
+              required:
+                - description
+      security: []
+  /api/task:
+    get:
+      summary: 'Get tasks'
+      operationId: getTasks
+      description: 'This endpoint retrieve all tasks.'
+      parameters:
+        -
+          in: query
+          name: limit
+          description: 'number of items per page.'
+          example: 10
+          required: false
+          schema:
+            type: integer
+            description: 'number of items per page.'
+            example: 10
+            nullable: false
+        -
+          in: query
+          name: page
+          description: 'page number.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'page number.'
+            example: 1
+            nullable: false
+        -
+          in: query
+          name: search
+          description: 'can be used to search task by name and description.'
+          example: testing
+          required: false
+          schema:
+            type: string
+            description: 'can be used to search task by name and description.'
+            example: testing
+            nullable: false
+        -
+          in: query
+          name: start_date
+          description: 'should be paired with end_date param to filter task by date range.'
+          example: '2024-07-09'
+          required: false
+          schema:
+            type: string
+            description: 'should be paired with end_date param to filter task by date range.'
+            example: '2024-07-09'
+            nullable: false
+        -
+          in: query
+          name: end_date
+          description: 'should be paired with start_date param to filter task by date range.'
+          example: '2024-07-10'
+          required: false
+          schema:
+            type: string
+            description: 'should be paired with start_date param to filter task by date range.'
+            example: '2024-07-10'
+            nullable: false
+        -
+          in: query
+          name: status
+          description: 'can be used to filter task by status (0 = in progress, 1 = complete, 2 = expired).'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'can be used to filter task by status (0 = in progress, 1 = complete, 2 = expired).'
+            example: 1
+            nullable: false
+        -
+          in: query
+          name: location_id
+          description: 'can be used to filter task by locations.'
+          example:
+            - 1
+            - 2
+            - 3
+          required: false
+          schema:
+            type: array
+            description: 'can be used to filter task by locations.'
+            example:
+              - 1
+              - 2
+              - 3
+            items:
+              type: integer
+        -
+          in: query
+          name: member_id
+          description: 'can be used to filter task by members.'
+          example:
+            - 1
+            - 2
+            - 3
+          required: false
+          schema:
+            type: array
+            description: 'can be used to filter task by members.'
+            example:
+              - 1
+              - 2
+              - 3
+            items:
+              type: integer
+      responses:
+        400:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: Unauthenticated.
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Task
+    post:
+      summary: 'Create task'
+      operationId: createTask
+      description: 'This endpoint lets superadmin and editor to create task.'
+      parameters: []
+      responses: {  }
+      tags:
+        - Task
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: ''
+                  example: testing
+                  nullable: false
+                description:
+                  type: string
+                  description: ''
+                  example: testing
+                  nullable: false
+                start_date:
+                  type: string
+                  description: 'should be paired with end_date param.'
+                  example: '2024-12-04 14:33:00'
+                  nullable: false
+                end_date:
+                  type: string
+                  description: 'should be paired with start_date param.'
+                  example: '2024-12-04 14:33:00'
+                  nullable: false
+                include_proof:
+                  type: integer
+                  description: '(0 = not include, 1 = include)'
+                  example: 1
+                  nullable: false
+                type:
+                  type: integer
+                  description: ''
+                  example: 1
+                  nullable: true
+                location_id:
+                  type: array
+                  description: ''
+                  example:
+                    - 1
+                    - 2
+                    - 3
+                  items:
+                    type: integer
+                member_id:
+                  type: array
+                  description: ''
+                  example:
+                    - 1
+                    - 2
+                    - 3
+                  items:
+                    type: integer
+                task_type_id:
+                  type: integer
+                  description: ''
+                  example: 0
+                  nullable: true
+                task_day_rule_id:
+                  type: integer
+                  description: ''
+                  example: 0
+                  nullable: true
+                files:
+                  type: array
+                  description: 'optional task''s images (maximum 10), fill with the paths returned by the upload photos endpoint (upload with path "task-examples").'
+                  example:
+                    - task-examples/1721896287_random.jpg
+                    - task-examples/1721896287_random2.jpg
+                  items:
+                    type: string
+                    nullable: true
+              required:
+                - name
+                - description
+                - start_date
+                - end_date
+                - include_proof
+                - location_id
+                - member_id
+  /api/task/user-submit-task:
+    get:
+      summary: 'Get user submit tasks'
+      operationId: getUserSubmitTasks
+      description: 'This endpoint retrieve all user submit tasks data by task id.'
+      parameters:
+        -
+          in: query
+          name: status
+          description: 'can be used to filter user submit tasks by status (0 = in progress, 1 = submitted, 2 = completed/approved by admin or editor (if task include proof), 3 = rejected). Example: 1,2.'
+          example: null
+          required: false
+          schema:
+            type: array
+            description: 'can be used to filter user submit tasks by status (0 = in progress, 1 = submitted, 2 = completed/approved by admin or editor (if task include proof), 3 = rejected). Example: 1,2.'
+            example: null
+            items:
+              type: integer
+        -
+          in: query
+          name: reason_status
+          description: 'can be used to filter user submit tasks by reason_status (0 = submitted, 1 = approved, 2 = rejected). Example: 1,2.'
+          example: null
+          required: false
+          schema:
+            type: array
+            description: 'can be used to filter user submit tasks by reason_status (0 = submitted, 1 = approved, 2 = rejected). Example: 1,2.'
+            example: null
+            items:
+              type: integer
+        -
+          in: query
+          name: task_id
+          description: ''
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: ''
+            example: 1
+            nullable: false
+        -
+          in: query
+          name: user_id
+          description: "can be used by editor to approve specific's user submitted task, nb: if user logged in as member, there's no need to pass this parameter int"
+          example: '1'
+          required: false
+          schema:
+            type: string
+            description: "can be used by editor to approve specific's user submitted task, nb: if user logged in as member, there's no need to pass this parameter int"
+            example: '1'
+            nullable: false
+        -
+          in: query
+          name: search
+          description: 'can be used to search user submit tasks by task name.'
+          example: testing
+          required: false
+          schema:
+            type: string
+            description: 'can be used to search user submit tasks by task name.'
+            example: testing
+            nullable: false
+        -
+          in: query
+          name: submit_date
+          description: 'can be used to filter user submit tasks by submit date.'
+          example: '2024-07-09'
+          required: false
+          schema:
+            type: string
+            description: 'can be used to filter user submit tasks by submit date.'
+            example: '2024-07-09'
+            nullable: false
+      responses:
+        400:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: Unauthenticated.
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Task
+  /api/task/user-submit-task/remind:
+    post:
+      summary: 'Send reminder'
+      operationId: sendReminder
+      description: "This endpoint allows super admins and editors to send reminders to members who haven't submitted their assigned tasks."
+      parameters: []
+      responses: {  }
+      tags:
+        - Task
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                user_id:
+                  type: array
+                  description: 'if task_id is null this param is required'
+                  example:
+                    - 1
+                  items:
+                    type: integer
+                task_id:
+                  type: array
+                  description: 'if user_id is null this param is required'
+                  example:
+                    - 15
+                  items:
+                    type: integer
+  /api/task/user-submit-task/approve:
+    post:
+      summary: Approve
+      operationId: approve
+      description: 'This endpoint allows superadmins and editors to change the status (specifically to approve) of tasks submitted by members.'
+      parameters: []
+      responses: {  }
+      tags:
+        - Task
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                user_id:
+                  type: integer
+                  description: ''
+                  example: 1
+                  nullable: false
+                task_id:
+                  type: integer
+                  description: ''
+                  example: 1
+                  nullable: false
+              required:
+                - user_id
+                - task_id
+  /api/task/user-submit-task/reject:
+    post:
+      summary: Reject
+      operationId: reject
+      description: 'This endpoint allows superadmins and editors to change the status (specifically to reject) of tasks submitted by members.'
+      parameters: []
+      responses: {  }
+      tags:
+        - Task
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                user_id:
+                  type: integer
+                  description: ''
+                  example: 1
+                  nullable: false
+                task_id:
+                  type: integer
+                  description: ''
+                  example: 1
+                  nullable: false
+              required:
+                - user_id
+                - task_id
+  /api/task/upload-photo:
+    post:
+      summary: 'Upload photos'
+      operationId: uploadPhotos
+      description: 'This endpoint is used to uploads photos and returns the paths of the photos, which can then be attached to the submit task or reduce point endpoint.'
+      parameters: []
+      responses: {  }
+      tags:
+        - Task
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                photo:
+                  type: string
+                  format: binary
+                  description: 'must be jpg, jpeg or png format and must not be greater than 10MB.'
+                  nullable: false
+                path:
+                  type: string
+                  description: 'use "task-examples" for task''s images, "tasks" for submit task''s endpoint and "penalties" for reduce point''s endpoint.'
+                  example: task-examples
+                  nullable: false
+              required:
+                - photo
+                - path
+  '/api/task/{id}':
+    put:
+      summary: 'Edit task'
+      operationId: editTask
+      description: 'This endpoint lets superadmin and editor to edit task.'
+      parameters:
+        -
+          in: query
+          name: _method=PUT
+          description: 'use this when the HTTP client does not support the PUT method directly.'
+          example: _method=PUT
+          required: false
+          schema:
+            type: string
+            description: 'use this when the HTTP client does not support the PUT method directly.'
+            example: _method=PUT
+            nullable: false
+      responses: {  }
+      tags:
+        - Task
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: ''
+                  example: testing
+                  nullable: false
+                description:
+                  type: string
+                  description: ''
+                  example: testing
+                  nullable: false
+                start_date:
+                  type: string
+                  description: 'should be paired with end_date param.'
+                  example: '2024-12-04 14:33:00'
+                  nullable: false
+                end_date:
+                  type: string
+                  description: 'should be paired with start_date param.'
+                  example: '2024-12-04 14:33:00'
+                  nullable: false
+                include_proof:
+                  type: integer
+                  description: '(0 = not include, 1 = include)'
+                  example: 1
+                  nullable: false
+                type:
+                  type: integer
+                  description: ''
+                  example: '0'
+                  nullable: true
+                  enum:
+                    - '0'
+                    - '1'
+                location_id:
+                  type: array
+                  description: ''
+                  example:
+                    - 1
+                    - 2
+                    - 3
+                  items:
+                    type: integer
+                member_id:
+                  type: array
+                  description: ''
+                  example:
+                    - 1
+                    - 2
+                    - 3
+                  items:
+                    type: integer
+                task_type_id:
+                  type: integer
+                  description: ''
+                  example: 0
+                  nullable: true
+                task_day_rule_id:
+                  type: integer
+                  description: ''
+                  example: 0
+                  nullable: true
+                files:
+                  type: array
+                  description: 'optional final list of task''s images (maximum 10), fill with the paths returned by the upload photos endpoint (upload with path "task-examples"), don''t send this param if the images are not changed.'
+                  example:
+                    - task-examples/1721896287_random.jpg
+                    - task-examples/1721896287_random2.jpg
+                  items:
+                    type: string
+                    nullable: true
+              required:
+                - name
+                - description
+                - start_date
+                - end_date
+                - include_proof
+                - location_id
+                - member_id
+                - task_type_id
+                - task_day_rule_id
+    delete:
+      summary: 'Delete task'
+      operationId: deleteTask
+      description: 'This endpoint lets superadmin and editor to delete task.'
+      parameters: []
+      responses: {  }
+      tags:
+        - Task
+    get:
+      summary: 'Get task'
+      operationId: getTask
+      description: 'This endpoint retrieve only single task.'
+      parameters:
+        -
+          in: query
+          name: status
+          description: 'can be used to filter user submit tasks by status (0 = in progress, 1 = submitted, 2 = completed/approved by admin or editor (if task include proof), 3 = rejected).'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'can be used to filter user submit tasks by status (0 = in progress, 1 = submitted, 2 = completed/approved by admin or editor (if task include proof), 3 = rejected).'
+            example: 1
+            nullable: false
+      responses:
+        400:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: Unauthenticated.
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Task
+    parameters:
+      -
+        in: path
+        name: id
+        description: ''
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/task/{id}/user-submit-task':
+    post:
+      summary: 'Submit task'
+      operationId: submitTask
+      description: 'This endpoint lets member to submit task.'
+      parameters: []
+      responses: {  }
+      tags:
+        - Task
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                files:
+                  type: array
+                  description: ''
+                  example:
+                    - tasks/1721896287_random.jpg
+                    - tasks/1721896287_random2.jpg
+                  items:
+                    type: string
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'this id represents the task id'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/task/{id}/user-submit-task/reason':
+    post:
+      summary: 'Submit reason'
+      operationId: submitReason
+      description: 'This endpoint lets member to submit reason.'
+      parameters: []
+      responses: {  }
+      tags:
+        - Task
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reason:
+                  type: string
+                  description: ''
+                  example: testing
+                  nullable: false
+              required:
+                - reason
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'this id represents the task id'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  /api/task/user-submit-task/reason/approve:
+    post:
+      summary: 'Approve Reason'
+      operationId: approveReason
+      description: 'This endpoint allows superadmins and editors to change the status (specifically to approve) of reasons submitted by members.'
+      parameters: []
+      responses: {  }
+      tags:
+        - Task
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                user_id:
+                  type: integer
+                  description: ''
+                  example: 1
+                  nullable: false
+                task_id:
+                  type: integer
+                  description: ''
+                  example: 1
+                  nullable: false
+              required:
+                - user_id
+                - task_id
+  /api/task/user-submit-task/reason/reject:
+    post:
+      summary: 'Reject Reason'
+      operationId: rejectReason
+      description: 'This endpoint allows superadmins and editors to change the status (specifically to reject) of reasons submitted by members.'
+      parameters: []
+      responses: {  }
+      tags:
+        - Task
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                user_id:
+                  type: integer
+                  description: ''
+                  example: 1
+                  nullable: false
+                task_id:
+                  type: integer
+                  description: ''
+                  example: 1
+                  nullable: false
+              required:
+                - user_id
+                - task_id
+  /api/task-type:
+    get:
+      summary: 'Get task types'
+      operationId: getTaskTypes
+      description: 'This endpoint retrieve all task types.'
+      parameters:
+        -
+          in: query
+          name: limit
+          description: 'number of items per page.'
+          example: 10
+          required: false
+          schema:
+            type: integer
+            description: 'number of items per page.'
+            example: 10
+            nullable: false
+        -
+          in: query
+          name: page
+          description: 'page number.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'page number.'
+            example: 1
+            nullable: false
+        -
+          in: query
+          name: search
+          description: 'can be used to search task type by name.'
+          example: testing
+          required: false
+          schema:
+            type: string
+            description: 'can be used to search task type by name.'
+            example: testing
+            nullable: false
+        -
+          in: query
+          name: status
+          description: 'can be used to filter task type by status (0 = inactive, 1 = active).'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'can be used to filter task type by status (0 = inactive, 1 = active).'
+            example: 1
+            nullable: false
+      responses:
+        400:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: Unauthenticated.
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - 'Task Type'
+    post:
+      summary: 'Create task type'
+      operationId: createTaskType
+      description: "This endpoint lets superadmin and editor create a task type\nwith dynamic day and hour rules."
+      parameters: []
+      responses: {  }
+      tags:
+        - 'Task Type'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: 'The name of task type.'
+                  example: 'Cross Test'
+                  nullable: false
+                status:
+                  type: integer
+                  description: '0 = inactive, 1 = active.'
+                  example: 1
+                  nullable: false
+                is_cross_test:
+                  type: boolean.
+                  description: ''
+                  example: 'true'
+                  nullable: true
+                day_rules:
+                  type: array
+                  description: 'List of day-based rules.'
+                  example:
+                    - in
+                  items:
+                    type: string
+              required:
+                - name
+                - status
+                - day_rules
+  '/api/task-type/{id}':
+    put:
+      summary: 'Edit task type'
+      operationId: editTaskType
+      description: 'This endpoint lets superadmin and editor to edit task type.'
+      parameters:
+        -
+          in: query
+          name: _method=PUT
+          description: 'use this when the HTTP client does not support the PUT method directly.'
+          example: _method=PUT
+          required: false
+          schema:
+            type: string
+            description: 'use this when the HTTP client does not support the PUT method directly.'
+            example: _method=PUT
+            nullable: false
+      responses: {  }
+      tags:
+        - 'Task Type'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: 'The name of task type.'
+                  example: 'Cross Test'
+                  nullable: false
+                status:
+                  type: integer
+                  description: '0 = inactive, 1 = active.'
+                  example: 1
+                  nullable: false
+                is_cross_test:
+                  type: boolean.
+                  description: ''
+                  example: 'true'
+                  nullable: true
+                day_rules:
+                  type: array
+                  description: 'List of day-based rules.'
+                  example:
+                    - dolore
+                  items:
+                    type: string
+              required:
+                - name
+                - status
+                - day_rules
+    delete:
+      summary: 'Delete task type'
+      operationId: deleteTaskType
+      description: 'This endpoint lets superadmin and editor to delete task type.'
+      parameters: []
+      responses: {  }
+      tags:
+        - 'Task Type'
+    get:
+      summary: 'Get task type'
+      operationId: getTaskType
+      description: 'This endpoint retrieve only single task type.'
+      parameters: []
+      responses:
+        400:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: Unauthenticated.
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - 'Task Type'
+    parameters:
+      -
+        in: path
+        name: id
+        description: ''
+        example: 1
+        required: true
+        schema:
+          type: integer
+  /api/user:
+    get:
+      summary: 'Get users'
+      operationId: getUsers
+      description: 'This endpoint retrieve all users.'
+      parameters:
+        -
+          in: query
+          name: limit
+          description: 'number of items per page.'
+          example: 10
+          required: false
+          schema:
+            type: integer
+            description: 'number of items per page.'
+            example: 10
+            nullable: false
+        -
+          in: query
+          name: page
+          description: 'page number.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'page number.'
+            example: 1
+            nullable: false
+        -
+          in: query
+          name: search
+          description: 'can be used to search user by name, email, and mobile_phone.'
+          example: testing
+          required: false
+          schema:
+            type: string
+            description: 'can be used to search user by name, email, and mobile_phone.'
+            example: testing
+            nullable: false
+        -
+          in: query
+          name: status
+          description: 'can be used to filter user by status (0 = inactive, 1 = active).'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'can be used to filter user by status (0 = inactive, 1 = active).'
+            example: 1
+            nullable: false
+        -
+          in: query
+          name: role_id
+          description: 'can be used to filter user by one or multiple roles. Example: 1,2,3'
+          example: null
+          required: false
+          schema:
+            type: array
+            description: 'can be used to filter user by one or multiple roles. Example: 1,2,3'
+            example: null
+            items:
+              type: integer
+        -
+          in: query
+          name: location_id
+          description: 'can be used to filter user by one or multiple locations. Example: 1,2,3'
+          example: null
+          required: false
+          schema:
+            type: array
+            description: 'can be used to filter user by one or multiple locations. Example: 1,2,3'
+            example: null
+            items:
+              type: integer
+      responses:
+        400:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: Unauthenticated.
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - User
+    post:
+      summary: 'Create user'
+      operationId: createUser
+      description: 'This endpoint lets superadmin and editor to create user.'
+      parameters: []
+      responses: {  }
+      tags:
+        - User
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: ''
+                  example: testing
+                  nullable: false
+                nik:
+                  type: string
+                  description: ''
+                  example: PMB-1234567
+                  nullable: true
+                email:
+                  type: string
+                  description: ''
+                  example: testing@gmail.com
+                  nullable: false
+                password:
+                  type: string
+                  description: ''
+                  example: testing12345
+                  nullable: false
+                role_id:
+                  type: integer
+                  description: ''
+                  example: 1
+                  nullable: false
+                status:
+                  type: integer
+                  description: ''
+                  example: 1
+                  nullable: false
+                location_id:
+                  type: integer
+                  description: 'if role_id is 3 required'
+                  example: 1
+                  nullable: false
+                facebook:
+                  type: string
+                  description: ''
+                  example: testing
+                  nullable: false
+                instagram:
+                  type: string
+                  description: ''
+                  example: testing
+                  nullable: false
+                steam:
+                  type: string
+                  description: ''
+                  example: testing
+                  nullable: false
+                mobile_phone:
+                  type: string
+                  description: ''
+                  example: '081234567888'
+                  nullable: false
+              required:
+                - name
+                - email
+                - password
+                - role_id
+                - status
+  /api/user/roles:
+    get:
+      summary: 'Get roles'
+      operationId: getRoles
+      description: 'This endpoint retrieve all roles.'
+      parameters: []
+      responses:
+        400:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: Unauthenticated.
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - User
+  '/api/user/{id}/add-point':
+    post:
+      summary: 'Add point'
+      operationId: addPoint
+      description: 'This endpoint lets superadmin to add member point.'
+      parameters: []
+      responses: {  }
+      tags:
+        - User
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                point:
+                  type: string
+                  description: ''
+                  example: testing
+                  nullable: false
+              required:
+                - point
+    parameters:
+      -
+        in: path
+        name: id
+        description: ''
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/user/{id}/reduce-point':
+    post:
+      summary: 'Reduce point'
+      operationId: reducePoint
+      description: 'This endpoint lets superadmin to reduce member point.'
+      parameters: []
+      responses: {  }
+      tags:
+        - User
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                point:
+                  type: string
+                  description: ''
+                  example: testing
+                  nullable: false
+                reason:
+                  type: string
+                  description: ''
+                  example: testing
+                  nullable: false
+                files:
+                  type: array
+                  description: ''
+                  example:
+                    - penalties/1721896287_random.jpg
+                    - penalties/1721896287_random2.jpg
+                  items:
+                    type: string
+              required:
+                - point
+                - reason
+                - files
+    parameters:
+      -
+        in: path
+        name: id
+        description: ''
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/user/{id}':
+    get:
+      summary: 'Get user'
+      operationId: getUser
+      description: 'This endpoint retrieve only single user.'
+      parameters: []
+      responses:
+        400:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: Unauthenticated.
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - User
+    put:
+      summary: 'Edit user'
+      operationId: editUser
+      description: 'This endpoint lets superadmin and editor to edit user.'
+      parameters:
+        -
+          in: query
+          name: _method=PUT
+          description: 'use this when the HTTP client does not support the PUT method directly.'
+          example: _method=PUT
+          required: false
+          schema:
+            type: string
+            description: 'use this when the HTTP client does not support the PUT method directly.'
+            example: _method=PUT
+            nullable: false
+      responses: {  }
+      tags:
+        - User
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: ''
+                  example: testing
+                  nullable: false
+                nik:
+                  type: string
+                  description: ''
+                  example: PMB-1234567
+                  nullable: true
+                email:
+                  type: string
+                  description: ''
+                  example: testing@gmail.com
+                  nullable: false
+                password:
+                  type: string
+                  description: ''
+                  example: earum
+                  nullable: false
+                role_id:
+                  type: integer
+                  description: ''
+                  example: 1
+                  nullable: false
+                status:
+                  type: integer
+                  description: ''
+                  example: 1
+                  nullable: false
+                location_id:
+                  type: integer
+                  description: ''
+                  example: 1
+                  nullable: false
+                facebook:
+                  type: string
+                  description: ''
+                  example: testing
+                  nullable: false
+                instagram:
+                  type: string
+                  description: ''
+                  example: testing
+                  nullable: false
+                steam:
+                  type: string
+                  description: ''
+                  example: testing
+                  nullable: false
+                mobile_phone:
+                  type: string
+                  description: ''
+                  example: '081234567888'
+                  nullable: false
+              required:
+                - name
+                - email
+                - password
+                - role_id
+                - status
+    delete:
+      summary: 'Delete user'
+      operationId: deleteUser
+      description: 'This endpoint lets superadmin and editor to delete user.'
+      parameters: []
+      responses: {  }
+      tags:
+        - User
+    parameters:
+      -
+        in: path
+        name: id
+        description: ''
+        example: 1
+        required: true
+        schema:
+          type: integer
+tags:
+  -
+    name: Analytics
+    description: "\nAPI for analytics needs"
+  -
+    name: Announcement
+    description: "\nAPI for announcement"
+  -
+    name: Auth
+    description: "\nAPI for user's authentication and authorization"
+  -
+    name: Authorization
+    description: "\nAPI for authorization menu"
+  -
+    name: Dashboard
+    description: "\nAPI for dashboard needs"
+  -
+    name: Location
+    description: "\nAPI for location"
+  -
+    name: Odoo
+    description: "\nAPI for odoo"
+  -
+    name: 'Quarter Period'
+    description: "\nAPI for quarter period management"
+  -
+    name: Rule
+    description: "\nAPI for rule needs"
+  -
+    name: Task
+    description: "\nAPI for task"
+  -
+    name: 'Task Type'
+    description: "\nAPI for task type"
+  -
+    name: User
+    description: "\nAPI for user"
+components:
+  securitySchemes:
+    default:
+      type: http
+      scheme: bearer
+      description: ''
+security:
+  -
+    default: []

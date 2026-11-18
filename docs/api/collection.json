@@ -1,0 +1,3055 @@
+{
+    "variable": [
+        {
+            "id": "baseUrl",
+            "key": "baseUrl",
+            "type": "string",
+            "name": "string",
+            "value": "https:\/\/api.sistem-partisipasi.jovasoftware.id\/"
+        }
+    ],
+    "info": {
+        "name": "Sistem Partisipasi API Doc",
+        "_postman_id": "135bef3b-79fa-4aba-8e2c-70cea6002f31",
+        "description": "Documentation of Sistem Partisipasi Project",
+        "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
+    },
+    "item": [
+        {
+            "name": "Analytics",
+            "description": "\nAPI for analytics needs",
+            "item": [
+                {
+                    "name": "Get task progress",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/analytics\/task-progress",
+                            "query": [
+                                {
+                                    "key": "start_date",
+                                    "value": "2024-07-09",
+                                    "description": "should be paired with end_date param to filter task by date range. nb: default will be starting date of this month.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "end_date",
+                                    "value": "2024-07-10",
+                                    "description": "should be paired with start_date param to filter task by date range. nb: default will be ending date of this month.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/analytics\/task-progress?start_date=2024-07-09&end_date=2024-07-10"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"start_date\":\"2011-02-01\",\"end_date\":\"2110-02-08\"}"
+                        },
+                        "description": "This endpoint retrieve average persentage of task completed.",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 400,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Get contributor",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/analytics\/contributor",
+                            "query": [
+                                {
+                                    "key": "contributor_type",
+                                    "value": "",
+                                    "description": "used to determine whether to retrieve the highest or lowest points (0 = less active, 1 = top contributor, default = less active).",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "start_date",
+                                    "value": "2024-07-09",
+                                    "description": "should be paired with end_date param to filter member by date range. nb: default will be starting date of this month.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "end_date",
+                                    "value": "2024-07-10",
+                                    "description": "should be paired with start_date param to filter member by date range. nb: default will be ending date of this month.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "location_id[0]",
+                                    "value": "1",
+                                    "description": "can be used to filter member by locations.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "location_id[1]",
+                                    "value": "2",
+                                    "description": "can be used to filter member by locations.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "location_id[2]",
+                                    "value": "3",
+                                    "description": "can be used to filter member by locations.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "limit",
+                                    "value": "10",
+                                    "description": "number of items per page.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "page",
+                                    "value": "1",
+                                    "description": "page number.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/analytics\/contributor?contributor_type=&start_date=2024-07-09&end_date=2024-07-10&location_id[0]=1&location_id[1]=2&location_id[2]=3&limit=10&page=1"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"start_date\":\"2018-04-29\",\"end_date\":\"2080-06-16\"}"
+                        },
+                        "description": "This endpoint retrieve members with the highest or lowest points gained.",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 400,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Export Contributor Excel",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/analytics\/contributor\/export",
+                            "query": [
+                                {
+                                    "key": "contributor_type",
+                                    "value": "",
+                                    "description": "used to determine whether to retrieve the highest or lowest points (0 = less active, 1 = top contributor, default = less active).",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "start_date",
+                                    "value": "2024-07-09",
+                                    "description": "should be paired with end_date param to filter member by date range. nb: default will be starting date of this month.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "end_date",
+                                    "value": "2024-07-10",
+                                    "description": "should be paired with start_date param to filter member by date range. nb: default will be ending date of this month.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "location_id[0]",
+                                    "value": "1",
+                                    "description": "can be used to filter member by locations.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "location_id[1]",
+                                    "value": "2",
+                                    "description": "can be used to filter member by locations.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "location_id[2]",
+                                    "value": "3",
+                                    "description": "can be used to filter member by locations.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/analytics\/contributor\/export?contributor_type=&start_date=2024-07-09&end_date=2024-07-10&location_id[0]=1&location_id[1]=2&location_id[2]=3"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"start_date\":\"2014-02-26\",\"end_date\":\"2051-07-11\"}"
+                        },
+                        "description": "This endpoint export members with the highest or lowest points gained to excel format.",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 400,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Export Contributor Pdf",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/analytics\/contributor\/download",
+                            "query": [
+                                {
+                                    "key": "contributor_type",
+                                    "value": "",
+                                    "description": "used to determine whether to retrieve the highest or lowest points (0 = less active, 1 = top contributor, default = less active).",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "start_date",
+                                    "value": "2024-07-09",
+                                    "description": "should be paired with end_date param to filter member by date range. nb: default will be starting date of this month.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "end_date",
+                                    "value": "2024-07-10",
+                                    "description": "should be paired with start_date param to filter member by date range. nb: default will be ending date of this month.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "location_id[0]",
+                                    "value": "1",
+                                    "description": "can be used to filter member by locations.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "location_id[1]",
+                                    "value": "2",
+                                    "description": "can be used to filter member by locations.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "location_id[2]",
+                                    "value": "3",
+                                    "description": "can be used to filter member by locations.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/analytics\/contributor\/download?contributor_type=&start_date=2024-07-09&end_date=2024-07-10&location_id[0]=1&location_id[1]=2&location_id[2]=3"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"start_date\":\"2002-07-30\",\"end_date\":\"2092-01-05\"}"
+                        },
+                        "description": "This endpoint export members with the highest or lowest points gained to pdf format.",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 400,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Announcement",
+            "description": "\nAPI for announcement",
+            "item": [
+                {
+                    "name": "Get announcements",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/announcement",
+                            "query": [
+                                {
+                                    "key": "limit",
+                                    "value": "10",
+                                    "description": "number of items per page.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "page",
+                                    "value": "1",
+                                    "description": "page number.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "search",
+                                    "value": "testing",
+                                    "description": "can be used to search announcement by title.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "status",
+                                    "value": "1",
+                                    "description": "can be used to filter announcement by status (Super Admin and Editor only). (0 = inactive, 1 = active).",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "start_date",
+                                    "value": "2024-07-09",
+                                    "description": "should be paired with end_date param to filter announcement by date range (Super Admin and Editor only).",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "end_date",
+                                    "value": "2024-07-10",
+                                    "description": "should be paired with start_date param to filter announcement by date range (Super Admin and Editor only).",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/announcement?limit=10&page=1&search=testing&status=1&start_date=2024-07-09&end_date=2024-07-10"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "This endpoint retrieve all announcements."
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 400,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Create announcement",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/announcement",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/announcement"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"title\":\"Testing Announcement\",\"content\":\"This is a test announcement.\",\"is_global\":false,\"status\":1,\"start_date\":\"2024-12-04 14:33:00\",\"end_date\":\"2024-12-04 14:33:00\",\"targets\":[\"non\"]}"
+                        },
+                        "description": "This endpoint lets superadmin and editor create an announcement."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Edit annoucement",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/announcement\/:id",
+                            "query": [
+                                {
+                                    "key": "_method%3DPUT",
+                                    "value": "_method%3DPUT",
+                                    "description": "use this when the HTTP client does not support the PUT method directly.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/announcement\/:id?_method%3DPUT=_method%3DPUT",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": "1",
+                                    "description": ""
+                                }
+                            ]
+                        },
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"title\":\"Testing Announcement\",\"content\":\"This is a test announcement.\",\"is_global\":false,\"status\":1,\"start_date\":\"2024-12-04 14:33:00\",\"end_date\":\"2024-12-04 14:33:00\",\"targets\":[\"impedit\"]}"
+                        },
+                        "description": "This endpoint lets superadmin and editor to edit annoucement."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Delete announcement",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/announcement\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/announcement\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": "1",
+                                    "description": ""
+                                }
+                            ]
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "This endpoint lets superadmin and editor to delete announcement."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get announcement",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/announcement\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/announcement\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": "1",
+                                    "description": ""
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "This endpoint retrieve only single announcement."
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 400,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Auth",
+            "description": "\nAPI for user's authentication and authorization",
+            "item": [
+                {
+                    "name": "Login user",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/login",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/login"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"email\":\"testing@gmail.com\",\"password\":\"testing12345\"}"
+                        },
+                        "description": "This endpoint allows users, regardless of their role\u2014whether super admin, editor or member\u2014to log in to their account.",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Reset Password",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/reset-password",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/reset-password"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"token\":\"f96ae9238bb4832a17fe245ed2ff7bb36cb3f70f27891adec5bbd98e177eabd3\",\"email\":\"testing@gmail.com\",\"password\":\"testing12345\"}"
+                        },
+                        "description": "This endpoint is used to reset user's password.",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get modules",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/modules",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/modules"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "This endpoint retrieves all modules according to their role."
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 400,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Reset password (depricated)",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/send-reset-password",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/send-reset-password"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"email\":\"testing@gmail.com\"}"
+                        },
+                        "description": "This endpoint allows super admins and editors to reset their own or their member's password by sending a reset password link to the provided email."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Send Reset Password Link",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/send-reset-password-link",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/send-reset-password-link"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"email\":\"testing@gmail.com\"}"
+                        },
+                        "description": "This endpoint enables super admins and editors to initiate password reset requests by sending a reset link to their own or their member's email."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get profile",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/profile",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/profile"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "This endpoint allows users see their own profile."
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 400,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Get point histories",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/profile\/point-history",
+                            "query": [
+                                {
+                                    "key": "date",
+                                    "value": "2024-07-09",
+                                    "description": "can be used to filter point histories based on the date when points were earned or deducted.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "start_date",
+                                    "value": "2024-07-09",
+                                    "description": "should be paired with end_date param to filter task by date range.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "end_date",
+                                    "value": "2024-07-10",
+                                    "description": "should be paired with start_date param to filter task by date range.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "type",
+                                    "value": "1",
+                                    "description": "can be used to filter point histories by type (0 = reduction, 1 = addition).",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "user_id",
+                                    "value": "1",
+                                    "description": "can be used to retrieve point histories for a specific user, this param is required if the logged in user has the super admin or editor role.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/profile\/point-history?date=2024-07-09&start_date=2024-07-09&end_date=2024-07-10&type=1&user_id=1"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "This endpoint allows logged in user member to see their point histories."
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 400,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Authorization",
+            "description": "\nAPI for authorization menu",
+            "item": [
+                {
+                    "name": "Get Authorizations",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/authorization\/:role_id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/authorization\/:role_id",
+                            "variable": [
+                                {
+                                    "id": "role_id",
+                                    "key": "role_id",
+                                    "value": "1",
+                                    "description": ""
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "This endpoint allows superadmin to retrieves all authorizations associated with a specific role id."
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 400,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Post Authorizations",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/authorization",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/authorization"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"role_id\":1,\"data\":[\"aut\"]}"
+                        },
+                        "description": "This endpoint allows superadmin to edit all authorizations associated with a specific role id."
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Dashboard",
+            "description": "\nAPI for dashboard needs",
+            "item": [
+                {
+                    "name": "Get totals",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/dashboard\/totals",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/dashboard\/totals"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "This endpoint retrieves the totals used in the dashboard panel."
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 400,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Location",
+            "description": "\nAPI for location",
+            "item": [
+                {
+                    "name": "Get locations",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/location",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/location"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "This endpoint retrieve all locations."
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 400,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Odoo",
+            "description": "\nAPI for odoo",
+            "item": [
+                {
+                    "name": "Get contributor",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/odoo\/contributors",
+                            "query": [
+                                {
+                                    "key": "contributor_type",
+                                    "value": "",
+                                    "description": "used to determine whether to retrieve the highest or lowest points (0 = less active, 1 = top contributor, default = less active).",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "start_date",
+                                    "value": "2024-07-09",
+                                    "description": "should be paired with end_date param to filter member by date range. nb: default will be starting date of this month.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "end_date",
+                                    "value": "2024-07-10",
+                                    "description": "should be paired with start_date param to filter member by date range. nb: default will be ending date of this month.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "location_id[0]",
+                                    "value": "1",
+                                    "description": "can be used to filter member by locations.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "location_id[1]",
+                                    "value": "2",
+                                    "description": "can be used to filter member by locations.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "location_id[2]",
+                                    "value": "3",
+                                    "description": "can be used to filter member by locations.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "limit",
+                                    "value": "10",
+                                    "description": "number of items per page.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "page",
+                                    "value": "1",
+                                    "description": "page number.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/odoo\/contributors?contributor_type=&start_date=2024-07-09&end_date=2024-07-10&location_id[0]=1&location_id[1]=2&location_id[2]=3&limit=10&page=1"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"start_date\":\"1999-06-24\",\"end_date\":\"2109-09-23\"}"
+                        },
+                        "description": "This endpoint retrieve members with the highest or lowest points gained."
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 400,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Get quarter periods",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/odoo\/quarter-periods",
+                            "query": [
+                                {
+                                    "key": "year",
+                                    "value": "2026",
+                                    "description": "The year to filter quarter periods. Defaults to current year.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "quarter_number[0]",
+                                    "value": "1",
+                                    "description": "can be used to filter quarter period by quarter number(s).",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "quarter_number[1]",
+                                    "value": "2",
+                                    "description": "can be used to filter quarter period by quarter number(s).",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "location_id[0]",
+                                    "value": "1",
+                                    "description": "can be used to filter by locations.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "location_id[1]",
+                                    "value": "2",
+                                    "description": "can be used to filter by locations.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "location_id[2]",
+                                    "value": "3",
+                                    "description": "can be used to filter by locations.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "order_by",
+                                    "value": "total_point",
+                                    "description": "can be used to order snapshots by rank or total_point (default: rank).",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "order_direction",
+                                    "value": "desc",
+                                    "description": "can be used to set order direction asc or desc (default: asc).",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/odoo\/quarter-periods?year=2026&quarter_number[0]=1&quarter_number[1]=2&location_id[0]=1&location_id[1]=2&location_id[2]=3&order_by=total_point&order_direction=desc"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "This endpoint retrieves quarter periods and their user snapshots grouped by location."
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 400,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Quarter Period",
+            "description": "\nAPI for quarter period management",
+            "item": [
+                {
+                    "name": "Get quarter periods",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/quarter-period",
+                            "query": [
+                                {
+                                    "key": "limit",
+                                    "value": "10",
+                                    "description": "number of items per page.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "page",
+                                    "value": "1",
+                                    "description": "page number.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "search",
+                                    "value": "Q1",
+                                    "description": "can be used to search quarter period by name.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "status",
+                                    "value": "1",
+                                    "description": "can be used to filter quarter period by status (0 = draft, 1 = calculated, 2 = finalized).",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "year",
+                                    "value": "2026",
+                                    "description": "can be used to filter quarter period by year.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "quarter_number",
+                                    "value": "1",
+                                    "description": "can be used to filter quarter period by quarter number.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "location_id[0]",
+                                    "value": "1",
+                                    "description": "can be used to filter results by locations.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "location_id[1]",
+                                    "value": "2",
+                                    "description": "can be used to filter results by locations.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "location_id[2]",
+                                    "value": "3",
+                                    "description": "can be used to filter results by locations.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/quarter-period?limit=10&page=1&search=Q1&status=1&year=2026&quarter_number=1&location_id[0]=1&location_id[1]=2&location_id[2]=3"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "This endpoint retrieve all quarter periods."
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 400,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Create quarter period",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/quarter-period",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/quarter-period"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"name\":\"Q1 2026\",\"year\":2026,\"quarter_number\":1,\"location_id\":1,\"start_date\":\"2026-01-01 00:00:00\",\"end_date\":\"2026-03-31 23:59:59\",\"notes\":\"Quarter 1 evaluation period\"}"
+                        },
+                        "description": "This endpoint lets superadmin and editor create a quarter period."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get my quarter periods",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/quarter-period\/my-quarters",
+                            "query": [
+                                {
+                                    "key": "year",
+                                    "value": "2026",
+                                    "description": "The year to filter quarter periods. Defaults to current year.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/quarter-period\/my-quarters?year=2026"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "This endpoint retrieves all quarter periods for a given year filtered by the authenticated user's location,\nalong with the user's quarter point snapshot."
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 400,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Update quarter period",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/quarter-period\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/quarter-period\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": "1",
+                                    "description": ""
+                                }
+                            ]
+                        },
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"name\":\"Q1 2026\",\"year\":2026,\"quarter_number\":1,\"location_id\":1,\"start_date\":\"2026-01-01 00:00:00\",\"end_date\":\"2026-03-31 23:59:59\",\"notes\":\"Quarter 1 evaluation period\"}"
+                        },
+                        "description": "This endpoint lets superadmin and editor update a quarter period."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Delete quarter period",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/quarter-period\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/quarter-period\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": "1",
+                                    "description": ""
+                                }
+                            ]
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "This endpoint lets superadmin and editor delete a quarter period."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get quarter period",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/quarter-period\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/quarter-period\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": "1",
+                                    "description": ""
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "This endpoint retrieve only single quarter period."
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 400,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Calculate quarter period",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/quarter-period\/:id\/calculate",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/quarter-period\/:id\/calculate",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": "1",
+                                    "description": ""
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "This endpoint calculates points for all users within the quarter period."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Finalize quarter period",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/quarter-period\/:id\/finalize",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/quarter-period\/:id\/finalize",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": "1",
+                                    "description": ""
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "This endpoint finalizes the quarter period and locks the results."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get quarter period results",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/quarter-period\/:id\/results",
+                            "query": [
+                                {
+                                    "key": "location_id[0]",
+                                    "value": "1",
+                                    "description": "can be used to filter results by locations.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "location_id[1]",
+                                    "value": "2",
+                                    "description": "can be used to filter results by locations.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "location_id[2]",
+                                    "value": "3",
+                                    "description": "can be used to filter results by locations.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "order_by",
+                                    "value": "total_point",
+                                    "description": "can be used to order results by rank or total_point (default: rank).",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "order_direction",
+                                    "value": "desc",
+                                    "description": "can be used to set order direction asc or desc (default: asc).",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/quarter-period\/:id\/results?location_id[0]=1&location_id[1]=2&location_id[2]=3&order_by=total_point&order_direction=desc",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": "1",
+                                    "description": ""
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "This endpoint retrieve the calculation results for a quarter period."
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 400,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Rule",
+            "description": "\nAPI for rule needs",
+            "item": [
+                {
+                    "name": "Get rule",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/rule",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/rule"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "This endpoint lets editor and member to view rule.",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 400,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Create or update rule",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/rule",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/rule"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"description\":\"testing\"}"
+                        },
+                        "description": "This endpoint lets superadmin to create or update rule.",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Task",
+            "description": "\nAPI for task",
+            "item": [
+                {
+                    "name": "Get tasks",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/task",
+                            "query": [
+                                {
+                                    "key": "limit",
+                                    "value": "10",
+                                    "description": "number of items per page.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "page",
+                                    "value": "1",
+                                    "description": "page number.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "search",
+                                    "value": "testing",
+                                    "description": "can be used to search task by name and description.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "start_date",
+                                    "value": "2024-07-09",
+                                    "description": "should be paired with end_date param to filter task by date range.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "end_date",
+                                    "value": "2024-07-10",
+                                    "description": "should be paired with start_date param to filter task by date range.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "status",
+                                    "value": "1",
+                                    "description": "can be used to filter task by status (0 = in progress, 1 = complete, 2 = expired).",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "location_id[0]",
+                                    "value": "1",
+                                    "description": "can be used to filter task by locations.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "location_id[1]",
+                                    "value": "2",
+                                    "description": "can be used to filter task by locations.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "location_id[2]",
+                                    "value": "3",
+                                    "description": "can be used to filter task by locations.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "member_id[0]",
+                                    "value": "1",
+                                    "description": "can be used to filter task by members.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "member_id[1]",
+                                    "value": "2",
+                                    "description": "can be used to filter task by members.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "member_id[2]",
+                                    "value": "3",
+                                    "description": "can be used to filter task by members.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/task?limit=10&page=1&search=testing&start_date=2024-07-09&end_date=2024-07-10&status=1&location_id[0]=1&location_id[1]=2&location_id[2]=3&member_id[0]=1&member_id[1]=2&member_id[2]=3"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "This endpoint retrieve all tasks."
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 400,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Create task",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/task",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/task"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"name\":\"testing\",\"description\":\"testing\",\"start_date\":\"2024-12-04 14:33:00\",\"end_date\":\"2024-12-04 14:33:00\",\"include_proof\":1,\"type\":1,\"location_id\":[1,2,3],\"member_id\":[1,2,3],\"task_type_id\":0,\"task_day_rule_id\":0,\"files\":[\"task-examples\\\/1721896287_random.jpg\",\"task-examples\\\/1721896287_random2.jpg\"]}"
+                        },
+                        "description": "This endpoint lets superadmin and editor to create task."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get user submit tasks",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/task\/user-submit-task",
+                            "query": [
+                                {
+                                    "key": "status[]",
+                                    "value": "",
+                                    "description": "can be used to filter user submit tasks by status (0 = in progress, 1 = submitted, 2 = completed\/approved by admin or editor (if task include proof), 3 = rejected). Example: 1,2.",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "reason_status[]",
+                                    "value": "",
+                                    "description": "can be used to filter user submit tasks by reason_status (0 = submitted, 1 = approved, 2 = rejected). Example: 1,2.",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "task_id",
+                                    "value": "1",
+                                    "description": "",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "user_id",
+                                    "value": "1",
+                                    "description": "can be used by editor to approve specific's user submitted task, nb: if user logged in as member, there's no need to pass this parameter int",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "search",
+                                    "value": "testing",
+                                    "description": "can be used to search user submit tasks by task name.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "submit_date",
+                                    "value": "2024-07-09",
+                                    "description": "can be used to filter user submit tasks by submit date.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/task\/user-submit-task?status[]=&reason_status[]=&task_id=1&user_id=1&search=testing&submit_date=2024-07-09"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "This endpoint retrieve all user submit tasks data by task id."
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 400,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Send reminder",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/task\/user-submit-task\/remind",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/task\/user-submit-task\/remind"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"user_id\":[1],\"task_id\":[15]}"
+                        },
+                        "description": "This endpoint allows super admins and editors to send reminders to members who haven't submitted their assigned tasks."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Approve",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/task\/user-submit-task\/approve",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/task\/user-submit-task\/approve"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"user_id\":1,\"task_id\":1}"
+                        },
+                        "description": "This endpoint allows superadmins and editors to change the status (specifically to approve) of tasks submitted by members."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Reject",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/task\/user-submit-task\/reject",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/task\/user-submit-task\/reject"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"user_id\":1,\"task_id\":1}"
+                        },
+                        "description": "This endpoint allows superadmins and editors to change the status (specifically to reject) of tasks submitted by members."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Upload photos",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/task\/upload-photo",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/task\/upload-photo"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "multipart\/form-data"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "path",
+                                    "value": "task-examples",
+                                    "type": "text",
+                                    "description": "use \"task-examples\" for task's images, \"tasks\" for submit task's endpoint and \"penalties\" for reduce point's endpoint."
+                                },
+                                {
+                                    "key": "photo",
+                                    "src": [],
+                                    "type": "file"
+                                }
+                            ]
+                        },
+                        "description": "This endpoint is used to uploads photos and returns the paths of the photos, which can then be attached to the submit task or reduce point endpoint."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Edit task",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/task\/:id",
+                            "query": [
+                                {
+                                    "key": "_method%3DPUT",
+                                    "value": "_method%3DPUT",
+                                    "description": "use this when the HTTP client does not support the PUT method directly.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/task\/:id?_method%3DPUT=_method%3DPUT",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": "1",
+                                    "description": ""
+                                }
+                            ]
+                        },
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"name\":\"testing\",\"description\":\"testing\",\"start_date\":\"2024-12-04 14:33:00\",\"end_date\":\"2024-12-04 14:33:00\",\"include_proof\":1,\"type\":\"0\",\"location_id\":[1,2,3],\"member_id\":[1,2,3],\"task_type_id\":0,\"task_day_rule_id\":0,\"files\":[\"task-examples\\\/1721896287_random.jpg\",\"task-examples\\\/1721896287_random2.jpg\"]}"
+                        },
+                        "description": "This endpoint lets superadmin and editor to edit task."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Delete task",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/task\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/task\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": "1",
+                                    "description": ""
+                                }
+                            ]
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "This endpoint lets superadmin and editor to delete task."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get task",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/task\/:id",
+                            "query": [
+                                {
+                                    "key": "status",
+                                    "value": "1",
+                                    "description": "can be used to filter user submit tasks by status (0 = in progress, 1 = submitted, 2 = completed\/approved by admin or editor (if task include proof), 3 = rejected).",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/task\/:id?status=1",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": "1",
+                                    "description": ""
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "This endpoint retrieve only single task."
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 400,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Submit task",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/task\/:id\/user-submit-task",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/task\/:id\/user-submit-task",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": "1",
+                                    "description": "this id represents the task id"
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"files\":[\"tasks\\\/1721896287_random.jpg\",\"tasks\\\/1721896287_random2.jpg\"]}"
+                        },
+                        "description": "This endpoint lets member to submit task."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Submit reason",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/task\/:id\/user-submit-task\/reason",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/task\/:id\/user-submit-task\/reason",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": "1",
+                                    "description": "this id represents the task id"
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"reason\":\"testing\"}"
+                        },
+                        "description": "This endpoint lets member to submit reason."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Approve Reason",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/task\/user-submit-task\/reason\/approve",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/task\/user-submit-task\/reason\/approve"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"user_id\":1,\"task_id\":1}"
+                        },
+                        "description": "This endpoint allows superadmins and editors to change the status (specifically to approve) of reasons submitted by members."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Reject Reason",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/task\/user-submit-task\/reason\/reject",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/task\/user-submit-task\/reason\/reject"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"user_id\":1,\"task_id\":1}"
+                        },
+                        "description": "This endpoint allows superadmins and editors to change the status (specifically to reject) of reasons submitted by members."
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Task Type",
+            "description": "\nAPI for task type",
+            "item": [
+                {
+                    "name": "Get task types",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/task-type",
+                            "query": [
+                                {
+                                    "key": "limit",
+                                    "value": "10",
+                                    "description": "number of items per page.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "page",
+                                    "value": "1",
+                                    "description": "page number.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "search",
+                                    "value": "testing",
+                                    "description": "can be used to search task type by name.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "status",
+                                    "value": "1",
+                                    "description": "can be used to filter task type by status (0 = inactive, 1 = active).",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/task-type?limit=10&page=1&search=testing&status=1"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "This endpoint retrieve all task types."
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 400,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Create task type",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/task-type",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/task-type"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"name\":\"Cross Test\",\"status\":1,\"is_cross_test\":\"true\",\"day_rules\":[\"in\"]}"
+                        },
+                        "description": "This endpoint lets superadmin and editor create a task type\nwith dynamic day and hour rules."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Edit task type",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/task-type\/:id",
+                            "query": [
+                                {
+                                    "key": "_method%3DPUT",
+                                    "value": "_method%3DPUT",
+                                    "description": "use this when the HTTP client does not support the PUT method directly.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/task-type\/:id?_method%3DPUT=_method%3DPUT",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": "1",
+                                    "description": ""
+                                }
+                            ]
+                        },
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"name\":\"Cross Test\",\"status\":1,\"is_cross_test\":\"true\",\"day_rules\":[\"dolore\"]}"
+                        },
+                        "description": "This endpoint lets superadmin and editor to edit task type."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Delete task type",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/task-type\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/task-type\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": "1",
+                                    "description": ""
+                                }
+                            ]
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "This endpoint lets superadmin and editor to delete task type."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get task type",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/task-type\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/task-type\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": "1",
+                                    "description": ""
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "This endpoint retrieve only single task type."
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 400,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "User",
+            "description": "\nAPI for user",
+            "item": [
+                {
+                    "name": "Get users",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/user",
+                            "query": [
+                                {
+                                    "key": "limit",
+                                    "value": "10",
+                                    "description": "number of items per page.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "page",
+                                    "value": "1",
+                                    "description": "page number.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "search",
+                                    "value": "testing",
+                                    "description": "can be used to search user by name, email, and mobile_phone.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "status",
+                                    "value": "1",
+                                    "description": "can be used to filter user by status (0 = inactive, 1 = active).",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "role_id[]",
+                                    "value": "",
+                                    "description": "can be used to filter user by one or multiple roles. Example: 1,2,3",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "location_id[]",
+                                    "value": "",
+                                    "description": "can be used to filter user by one or multiple locations. Example: 1,2,3",
+                                    "disabled": true
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/user?limit=10&page=1&search=testing&status=1&role_id[]=&location_id[]="
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "This endpoint retrieve all users."
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 400,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Create user",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/user",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/user"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"name\":\"testing\",\"nik\":\"PMB-1234567\",\"email\":\"testing@gmail.com\",\"password\":\"testing12345\",\"role_id\":1,\"status\":1,\"location_id\":1,\"facebook\":\"testing\",\"instagram\":\"testing\",\"steam\":\"testing\",\"mobile_phone\":\"081234567888\"}"
+                        },
+                        "description": "This endpoint lets superadmin and editor to create user."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get roles",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/user\/roles",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/user\/roles"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "This endpoint retrieve all roles."
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 400,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Add point",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/user\/:id\/add-point",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/user\/:id\/add-point",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": "1",
+                                    "description": ""
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"point\":\"testing\"}"
+                        },
+                        "description": "This endpoint lets superadmin to add member point."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Reduce point",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/user\/:id\/reduce-point",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/user\/:id\/reduce-point",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": "1",
+                                    "description": ""
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"point\":\"testing\",\"reason\":\"testing\",\"files\":[\"penalties\\\/1721896287_random.jpg\",\"penalties\\\/1721896287_random2.jpg\"]}"
+                        },
+                        "description": "This endpoint lets superadmin to reduce member point."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get user",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/user\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/user\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": "1",
+                                    "description": ""
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "This endpoint retrieve only single user."
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 400,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Edit user",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/user\/:id",
+                            "query": [
+                                {
+                                    "key": "_method%3DPUT",
+                                    "value": "_method%3DPUT",
+                                    "description": "use this when the HTTP client does not support the PUT method directly.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/user\/:id?_method%3DPUT=_method%3DPUT",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": "1",
+                                    "description": ""
+                                }
+                            ]
+                        },
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"name\":\"testing\",\"nik\":\"PMB-1234567\",\"email\":\"testing@gmail.com\",\"password\":\"earum\",\"role_id\":1,\"status\":1,\"location_id\":1,\"facebook\":\"testing\",\"instagram\":\"testing\",\"steam\":\"testing\",\"mobile_phone\":\"081234567888\"}"
+                        },
+                        "description": "This endpoint lets superadmin and editor to edit user."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Delete user",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/user\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/user\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": "1",
+                                    "description": ""
+                                }
+                            ]
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "This endpoint lets superadmin and editor to delete user."
+                    },
+                    "response": []
+                }
+            ]
+        }
+    ],
+    "auth": {
+        "type": "bearer",
+        "bearer": [
+            {
+                "key": "Authorization",
+                "type": "string"
+            }
+        ]
+    }
+}
